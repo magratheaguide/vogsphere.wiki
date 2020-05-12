@@ -1,10 +1,8 @@
-## How to Modify the HTML
-
-### Quick Tips
+## Quick Tips
 1. Look for comments that say `TODO`. These are things that you need to address when using Vogsphere.
 1. Don't forget to remove all `<!-- code comments -->` before posting the HTML; Jcink can't handle HTML comments.
 
-### The Nitty Gritty
+## The Nitty Gritty
 
 Let's work our way through the HTML bit by bit.
 
@@ -23,7 +21,9 @@ More information about `defer`:
 <form id="js-vogsphere__form" class="magrathea-tool vogsphere">
 ```
 
-You may not need to make any changes here. The `id` is used by the Javascript to find the Vogsphere form, so if you change it, be sure to update the Javascript as well. The classes are used to keep all of the provided CSS contained to just Vogsphere, so it doesn't leak out and affect other parts of your site.
+You may not need to make any changes here. The `id` is used by the Javascript to find the Vogsphere form, so if you change it, be sure to update the Javascript as well. (Note: For consistency and clarity, all IDs that the Vogsphere Javascript hooks into start with `js-`.)
+
+The classes are used to keep all of the provided CSS contained to just Vogsphere, so it doesn't leak out and affect other parts of your site.
 
 ```html
 <section>
@@ -50,9 +50,9 @@ This is why every input in Vogsphere has an ID. (Quick reminder: [IDs in HTML ar
 
 The form provided makes uses of two different types of [`<input>` elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input), [`type="text"`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/text) and [`type="radio"`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio), as well as the [`<select>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) and [`<textarea>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea) elements. There are lots of other types available if you need them.
 
-You'll also notice that some of the form fields include the `required` attribute. Any field in the form that must always be filled out should have this attribute because this is both the [standard way to mark form fields as required](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/required) and is used by the Vogsphere Javascript to enforce the requirement.
+You'll also notice that some of the form fields include the `required` attribute. Any field in the form that must always be filled out should have this attribute because this is both the [standard way to mark form fields as required](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/required) and is used by the Vogsphere Javascript to enforce that requirement.
 
-The [`name`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname) attributes on the form fields are also used by Vogsphere's Javascript, so each should be unique and clearly named. You should format all of these with [camelCase](https://en.wikipedia.org/wiki/Camel_case) to make them easier to work with in Javascript (this means getting to use `input.characterName` versus `input.["character-name"]`).
+The [`name`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname) attributes on the form fields are also used by Vogsphere's Javascript, so each should be unique and clear. You should format all of these with [camelCase](https://en.wikipedia.org/wiki/Camel_case) to make them easier to work with in the Javascript (this means getting to use `input.characterName` versus `input.["character-name"]`).
 
 ```html
 <fieldset>
