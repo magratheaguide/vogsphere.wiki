@@ -79,6 +79,12 @@ All of the [radio fields](https://developer.mozilla.org/en-US/docs/Web/HTML/Elem
 The radio buttons themselves are wrapped in unordered lists (`<ul>`) based on [a recommendation from MDN](https://developer.mozilla.org/en-US/docs/Learn/Forms/How_to_structure_a_web_form#Common_HTML_structures_used_with_forms).
 
 ```html
+<button id="js-vogsphere__run" form="js-vogsphere__form" type="button">Generate Code</button>
+```
+
+Note that the button references the form it belongs to, which helps keep this button from trying to interact with any other form on the page (and gives us a way in the Javascript to hook into the form when the button is clicked). It's also important that this `<button>` has `type="button"`. This [keeps the form from refreshing the page or trying to submit data to a server](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/button#Notes) when we know we intend to process the form with Javascript.
+
+```html
 <section id="js-vogsphere__result">
     <h3>Result</h3>
 
