@@ -1,6 +1,6 @@
 ## Quick Tips
 1. Look for comments that say `TODO`. These are things that you need to address when using Vogsphere.
-1. Don't forget to remove all `<!-- code comments -->` before posting the HTML; Jcink can't handle HTML comments.
+1. Don't forget to remove all `<!-- comments -->` before posting the HTML; Jcink can't handle HTML comments.
 
 ## The Nitty Gritty
 
@@ -37,9 +37,7 @@ Each of the sections of the form ("Basics," "For Scientists," and "Requested Cha
 <input id="vogsphere__character-name" name="characterName" type="text" required>
 ```
 
-[Every `input` should have an associated `label`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label), linked using the `for` and `id` attributes. Labelling not only improves accessibility for folks using screen readers, but also means that you can click the label to activate the input.
-
-This is why every input in Vogsphere has an ID. (Quick reminder: [IDs in HTML are meant to be unique](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) within the entire page. Breaking this rule can cause you grief with, for a couple of examples, [Javascript selectors](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById) and [linking to elements on the same page](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#Linking_to_an_element_on_the_same_page).)
+[Every `input` should have an associated `label`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label), linked using the `for` and `id` attributes. Labelling not only improves accessibility for folks using screen readers, but also means that you can click the label to activate the input. This is also why every input in Vogsphere has an ID. (Quick reminder: [IDs in HTML are meant to be unique](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/id) within the entire page. Breaking this rule can cause you grief with, for a couple of examples, [Javascript selectors](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById) and [linking to elements on the same page](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#Linking_to_an_element_on_the_same_page).)
 
 ```html
 <input id="vogsphere__character-name" name="characterName" type="text" required>
@@ -113,6 +111,6 @@ To get the demo version of Vogsphere to work, we use the standard method for cre
 </table>
 ```
 
-This method represents a non-compliant way of using the `id` attribute, since it's very possible to have multiple `[code]` blocks on the same page. Therefore, to make sure that Vogsphere's JavaScript grabs the correct code block to output its results to, Vogsphere specifically looks for an ID that *will* be unique in the page: `js-vogsphere__result`. 
+This method represents a non-compliant way of using the `id` attribute, since it's very possible and realistic to have multiple `[code]` blocks on the same page. Therefore, to make sure that Vogsphere's JavaScript grabs the correct code block to output its results to, Vogsphere specifically looks for an ID that *will* be unique in the page: `js-vogsphere__result`. 
 
 Vogsphere can handle both the standard `<pre><code>` method and Jcink's doHTML `[code]` means of displaying code blocks. You need only follow the `<!-- TODO -->` comments in the Vogsphere HTML and Javascript files to make your preferred method work.
