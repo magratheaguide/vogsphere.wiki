@@ -162,3 +162,89 @@ The last piece of the `validateInput` function definitely won't make sense witho
 
 The above code snippet checks these particular conditions and most likely won't pertain to your site without some modification. It's left in to show how this type of condition checking works within Vogsphere using a real world case.
 
+```javascript
+    function fillInClaims() {
+        let faceClaim = 
+`<div class="claim-row">
+    <span class="detail-alitus"><b>${input.faceClaim.value}</b></span> as 
+    <span class="detail-alitus no-bg text-color-${input.memberGroup.value}">
+        <a href="${input.profileUrl.value}" title="played by ${input.writerAlias.value}">${input.characterName.value}</a>
+    </span>
+</div>`;
+```
+
+The `fillInClaims` function is next, and this is the one where you'll place your actual claim codes. There are a number of different ways to build HTML in Javascript, but we use [`template literals`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) here to help us avoid mistakes while keeping the code readable. You can copy and paste your claim codes here, give them variable names, and then substitute in the answers in the form using `${expression}` syntax. This basically the piece we were asking members to do by hand to submit claims. Instead, we do so here once and it's done for everybody.
+
+We have one variable for each claim we need to fill out: `faceClaim`, `occupationClaim`, and `labClaim`. Please note that, on The Breach, most characters just needed to be added to the occupation claim, plain and simple. But if their character was a scientist in a lab that wasn't already in the occupation claim, then both the character and the lab needed to be added. That meant putting the occupation claim *within* the lab claim. You may or may not need something like the `labClaim` variable for your site.
+
+A couple other things to watch out for here:
+
+- Template literals preserve all whitespace (e.g. spaces and line breaks), hence the weird indentation. It's a lot easier to just get your claim code into this script, get it working, and then tweak the formatting
+- [Template literals can be nested to create conditional branching](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#Nesting_templates). This works in conjuction with the [ternary operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator). This lets us do things like, "If this character is the lead scientist in a new lab, put them in the lead section, otherwise put them in the general staff section." 
+
+```javascript
+return {
+    faceClaim: faceClaim
+    , occupationClaim: occupationClaim
+    , labClaim: labClaim
+};
+```
+
+To wrap up the `fillInClaims` function, we return each of the variables we created. This makes the variables, which were previously only available to use within the `fillInClaims` function, available elsewhere in the script.
+
+```javascript
+function compileClaimPost(claims) {
+    // ...
+}
+```
+
+We now have a way to fill out all our claims. All that's left to do is compile those codes into a post that's easy for the site's staff to read and work with, and that's the job of the `generateClaimPost` function. This function looks a bit long for what it does, but really boils down to the following template:
+
+```
+[post]
+Face claim:
+[code] face claim code here [/code]
+
+Occupation claim:
+Add to X lab as lead/staff (if scientist)
+[code] occupation claim code here [/code]
+
+(If applicable) Requested Character:
+Requester name
+Request location
+[/post]
+```
+
+Note: The things in square brackets are BBCodes. Also, a tip: It's helpful to write out your intended post like this before converting it into template literals.
+
+```javascript
+function generateClaimPost() {
+    let claims;
+    let post;
+
+    resetGenerator();
+
+    getInput();
+
+    validateInput();
+
+    // stop if input errors were found
+    if (errors.length > 0) {
+        errors.forEach(element => resultBox.textContent += element + newline);
+        return;
+    }
+
+    claims = fillInClaims();
+
+    post = compileClaimPost(claims);
+
+    resultBox.textContent = post;
+    return;
+}
+
+runBtn.addEventListener("click", generateClaimPost, false);
+```
+
+Last but not least, we create the `generateClaimPost` function, which runs everything, and attach it to the button in the form. This part probably won't need any modification.
+
+If you get stuck or have any questions, feel free to give a shout via an [issue on this repo](https://github.com/rp-magrathea/vogsphere/issues) (or give them a search for other folks who've had the same question!).
