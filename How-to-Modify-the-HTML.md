@@ -50,7 +50,7 @@ The form provided makes uses of two different types of [`<input>` elements](http
 
 You'll also notice that some of the form fields include the `required` attribute. Any field in the form that must always be filled out should have this attribute because this is both the [standard way to mark form fields as required](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/required) and is used by the Vogsphere Javascript to enforce that requirement.
 
-The [`name`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname) attributes on the form fields are also used by Vogsphere's Javascript, so each should be unique and clear. You should format all of these with [camelCase](https://en.wikipedia.org/wiki/Camel_case) to make them easier to work with in the Javascript (this means getting to use `input.characterName` versus `input.["character-name"]`).
+The [`name`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#htmlattrdefname) attributes on the form fields are also used by Vogsphere's Javascript, as well as in the error messages members see when they don't fill out the form correctly, so each name should be unique and clear. You should format all of these with [camelCase](https://en.wikipedia.org/wiki/Camel_case) to make them easier to work with in the Javascript (this means getting to use `input.characterName` versus `input.["character-name"]`).
 
 ```html
 <fieldset>
