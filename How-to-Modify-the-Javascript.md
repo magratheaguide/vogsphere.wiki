@@ -1,5 +1,6 @@
 ## Quick Tips
 1. Look for comments that say `TODO`. These are things that you need to address when using Vogsphere.
+1. The script is split out into a number of functions and variables, because [it's a very helpful programming best practice](https://www.w3.org/wiki/JavaScript_best_practices#Modularize_.E2.80.94_one_function_per_task) that makes it easier to maintain and to understand. The functions and variables should have (hopefully) sensible names, and there are comments inline for additional clarity. So, if you're familiar with Javascript, you may not need this guide, or may only need to reference it.
 
 ## The Nitty Gritty
 
