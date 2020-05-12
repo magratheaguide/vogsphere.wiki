@@ -1,0 +1,164 @@
+## Quick Tips
+1. Look for comments that say `TODO`. These are things that you need to address when using Vogsphere.
+
+## The Nitty Gritty
+
+As with the HTMl, let's work our way through the Javascript bit by bit.
+
+```javascript
+(function () {
+    // ...
+})();
+```
+
+The first thing you'll notice about the Javascript is that it's all wrapped in an [Immediately Invoked Function Expression (IIFE)](https://developer.mozilla.org/en-US/docs/Glossary/IIFE). Functions and variables without this sort of protection exist in the global scope, which means they can interact or interfere with other scripts on the page. [Avoiding unncessary globals is a Javascript best practice.](https://www.w3.org/wiki/JavaScript_best_practices#Avoid_globals)
+
+```javascript
+"use strict";
+```
+
+This line opts all Vogsphere Javascript into [strict mode](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Strict_mode), which (among other things) tells Javascript to yell at us instead of hemming and hawing over certain mistakes, helping us detect some problems more easily.
+
+```javascript
+// get a handle on the place the resulting code needs to go
+const resultBox = document
+    .getElementById("js-vogsphere__result")
+    .querySelector("code"); // TODO: demo version, comment out when actually using
+    // .querySelector("td#code"); // TODO: real version, works with Jcink's [code] tags
+```
+
+Next we need to tell the script where to put the resulting claims codes. For the demo version, we'll drop the codes into the `<code>` tag. When used on site, remove `.querySelector("code");` and replace it with `.querySelector("td#code")` (as mentioned by the `TODO` comments). This will instead drop the code inside the code block created by Jcink's `[code]` doHTML.
+
+```javascript
+const postBbcodeName = "pathfinder"; // TODO: should be the bbcode name of your site's post template
+```
+
+The claims post we're building here is meant to be truly all-inclusive, meaning members don't even need to wrap it in the site's default `BBCode` because even that's already in the output. On The Breach, our default BBCode was called `pathfinder`. Change this word to the name of whichever of your BBCodes you'd like to use to format the claims post (not the actual claims, just the reply from the members containing their claims codes). If you'd rather not wrap the reply in a BBCode, then you can just remove `postBbcodeName`, `postBbcodeOpen`, and `postBbcodeClose` and all their references.
+
+You'll also notice that we have a number of variables at the top of this script declared using [`const`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/const). The values of these variables should never change, and making them constants enforces this (and maybe saves us from mistakes in the process).
+
+```javascript
+// TODO: names of form fields (as specified by the "name" attribute in the html)
+const expectedFormFields = {
+    text: [
+        "characterName"
+        , "faceClaim"
+        , "labDescription"
+        , "labName"
+        , "memberGroup"
+        , "occupation"
+        , "profileUrl"
+        , "requester"
+        , "requestLocation"
+        , "writerAlias"
+    ],
+    bool: [
+        "isLabLead"
+        , "isNewLab"
+        , "isRequested"
+    ]
+};
+```
+
+`expectedFormFields` is meant to be a list of all the fields we need to pull answers from in the HTML form. There are two types here: fields that return text (including `<select>`) and fields that return boolean (true/false) answers. Be sure to put the right fields in the right place here, because text and boolean fields are processed differently. 
+
+The words used here to describe the fields are the values from the fields' `name` attributes in the HTML. For example:
+
+```html
+<input id="vogsphere__character-name" name="characterName" type="text" required>
+```
+
+The character's name input has `name="characterName"`, so this is what we'll put into `expectedFormFields`.
+
+```javascript
+let input = {};
+let errors = [];
+```
+
+The `input` variable is used to store the processed versions of all the answers from the form. The `errors` variables is used to collect all errors found while processing the input so we can show members everything they need to fix all at once.
+
+```javascript
+class textInput {
+    // ...
+}
+
+function isInForm(name) {
+    // ...
+}
+
+function resetGenerator() {
+    // ...
+}
+
+function getInput() {
+    // ...
+}
+```
+
+Next up, a class and a handful of functions, none of which should need any changes for your site.
+
+The `textInput` class is used to process all of the text fields, pulling the member given answers and whether the field is marked as required. 
+
+The `isInForm` function double-checks that all the fields we put into `expectedFormFields` actually exist in the form.
+
+The `resetGenerator` function clears out past results and errors, in case Vogsphere is run multiple times (such as when something isn't filled out correctly the first time and is then corrected). 
+
+And the `getInput` function is what actually goes and pulls all the answers from the form and processes them. It spits out errors for fields that can't be found or that can't be processed.
+
+```javascript
+function validateInput() {
+    // ...
+}
+```
+
+Next up is the `validateInput` function, and this one will need your attention. We've already checked that we can pull answers from the form for all the expected fields, now we need to make sure those answers make sense in the context of our site.
+
+```javascript
+// check that required input is present
+for (const x in input) {
+    if (input[x].required && !input[x].value) {
+        errors.push(`ERROR: Missing ${x}`);
+    }
+}
+```
+
+First we loop through and make sure that none of the required fields were left blank. This particular loop shouldn't require any changes.
+
+```javascript
+// check that information about requester or request location is provided for requested characters
+if (
+    input.isRequested
+    && !input.requester.value
+    && !input.requestLocation.value
+) {
+    errors.push("ERROR: Requested character, need requester name or request location");
+}
+```
+
+Next, we start comparing fields to each other. In this particular form, if you say that the character is part of a request, then you must provide the alias of the member who requested the character or the location of the request (or both). If this is also true for you site, you can leave this piece be. 
+
+```javascript
+// TODO: check for context-sensitive errors (e.g. if member group is A, members need to also have provided B)
+if (
+    input.memberGroup.value == "scientist"
+    && input.isNewLab
+    && !input.labDescription.value
+) {
+    errors.push("ERROR: Missing lab description");
+}
+
+if (
+    input.memberGroup.value == "scientist"
+    && !input.labName.value
+) {
+    errors.push("ERROR: Missing name of lab");
+}
+```
+
+The last piece of the `validateInput` function definitely won't make sense without context. The Breach was set on a ship in space, wherein some characters worked as scientists in the ship's labs. Our occupation claim listed a couple of labs (with short descriptive blurbs), but members were invited to think up additional labs that might be on board. These were added to the occupation claim when the new character was accepted. Therefore, our claim codes needed to consider the following conditions:
+
+- If the character is in the Scientist member group, then we need the name of the lab in which they work
+- If the lab isn't already in the occupation claim, then we need a blurb describing it for the occupation claim
+
+The above code snippet checks these particular conditions and most likely won't pertain to your site without some modification. It's left in to show how this type of condition checking works within Vogsphere using a real world case.
+
