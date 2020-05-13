@@ -86,6 +86,10 @@ class textInput {
     // ...
 }
 
+class boolInput {
+    // ...
+}
+
 function isInForm(name) {
     // ...
 }
@@ -102,6 +106,8 @@ function getInput() {
 Next up, a class and a handful of functions, none of which should need any changes for your site.
 
 The `textInput` class is used to process all of the text fields, pulling the member given answers and whether the field is marked as required. 
+
+The `boolInput` class is used to process all of the boolean fields, pulling all the yes/no answers from the form and converting them to Javascript-recognizable `true`/`false`.
 
 The `isInForm` function double-checks that all the fields we put into `expectedFormFields` actually exist in the form.
 
@@ -167,19 +173,22 @@ The last piece of the `validateInput` function definitely won't make sense witho
 The above code snippet checks these particular conditions and most likely won't pertain to your site without some modification. It's left in to show how this type of condition checking works within Vogsphere using a real world case.
 
 ```javascript
-    function fillInClaims() {
-        let faceClaim = 
-`<div class="claim-row">
-    <span class="detail-alitus"><b>${input.faceClaim.value}</b></span> as 
-    <span class="detail-alitus no-bg text-color-${input.memberGroup.value}">
-        <a href="${input.profileUrl.value}" title="played by ${input.writerAlias.value}">${input.characterName.value}</a>
-    </span>
-</div>`;
+class faceClaim {
+    // ...
+}
+
+class occupationClaim {
+    // ...
+}
+
+class labClaim {
+    // ...
+}
 ```
 
-The `fillInClaims` function is next, and this is the one where you'll place your actual claim codes. There are a number of different ways to build HTML in Javascript, but we use [`template literals`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) here to help us avoid mistakes while keeping the code readable. You can copy and paste your claim codes here and then substitute in the answers in the form using `${expression}` syntax. This was basically the piece we were asking members to do by hand to submit claims. Instead, we do so here once and it's done for everybody.
+Next, we define classes for each of the bits of claim code we need to generate, meaning this is where you'll place your actual claim codes. There are a number of different ways to build HTML in Javascript, but we use [`template literals`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals) here to help us avoid mistakes while keeping the code readable. You can copy and paste your claim codes here and then substitute in the answers in the form using `${expression}` syntax. This was basically the piece we were asking members to do by hand to submit claims. Instead, we do so here once and it's done for everybody.
 
-We have one variable for each claim we need to fill out: `faceClaim`, `occupationClaim`, and `labClaim`. Please note that, on The Breach, most characters just needed to be added to the occupation claim, plain and simple. But if their character was a scientist in a lab that wasn't already in the occupation claim, then both the character and the lab needed to be added. That meant putting the occupation claim *within* the lab claim. You may or may not need something like the `labClaim` variable for your site.
+Please note that, on The Breach, most characters just needed to be added to the occupation claim, plain and simple. But if their character was a scientist in a lab that wasn't already in the occupation claim, then both the character and the lab needed to be added. That meant putting the occupation claim *within* the lab claim. You may or may not need something like the `labClaim` variable for your site.
 
 A couple other things to watch out for here:
 
@@ -187,14 +196,18 @@ A couple other things to watch out for here:
 - [Template literals can be nested to create conditional branching](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals#Nesting_templates). This works in conjuction with the [ternary operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_Operator). This lets us do things like, "If this character is the lead scientist in a new lab, put them in the lead section, otherwise put them in the general staff section" 
 
 ```javascript
-return {
-    faceClaim: faceClaim
-    , occupationClaim: occupationClaim
-    , labClaim: labClaim
-};
+function fillInClaims() {
+    // ...
+
+    return {
+        faceClaim: face
+        , occupationClaim: occupation
+        , labClaim: lab
+    };
+}
 ```
 
-To wrap up the `fillInClaims` function, we return each of the variables we created. This makes the variables, which were previously only available to use within the `fillInClaims` function, available elsewhere in the script.
+The `fillInClaims` function calls all previously created claims classes, passing each the answers it needs to fill out the code. To wrap up here, we return each of the variables we created. This makes the variables, which were previously only available to use within the `fillInClaims` function, available elsewhere in the script.
 
 ```javascript
 function compileClaimPost(claims) {
@@ -202,7 +215,7 @@ function compileClaimPost(claims) {
 }
 ```
 
-We now have a way to fill out all our claims. All that's left to do is compile those codes into a post that's easy for the site's staff to read and work with, and that's the job of the `compileClaimPost` function. This function looks a bit long for what it does, but really boils down to the following template:
+The claims codes are now all filled out and ready to go. All that's left to do is compile those codes into a post that's easy for the site's staff to read and work with, and that's the job of the `compileClaimPost` function. This function looks a bit long for what it does, but really boils down to the following template:
 
 ```
 [post]
