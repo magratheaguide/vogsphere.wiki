@@ -3,7 +3,7 @@
 1. [Fork this repo](https://help.github.com/en/github/getting-started-with-github/fork-a-repo) to have your own copy to work with
 1. Modify the HTML to ask for the specific fields you need
 1. Toss the CSS. Or modify it. Whatever makes it easiest to style the form to match your site.
-1. Modify the Javascript to build the HTML custom to your site's claims
+1. Modify the JavaScript to build the HTML custom to your site's claims
 1. Host the modified JS file. Recommendation: Upload it to your site's ACP using [the file manager](https://jcink.com/main/wiki/jfb-filemanager)
 1. Update the `<script>` link in the HTML to point to the hosted JS file
 1. Add the modified HTML to your site as the content of a post
