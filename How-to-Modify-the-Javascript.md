@@ -64,7 +64,7 @@ const expectedFormFields = {
 };
 ```
 
-`expectedFormFields` is meant to be a list of all the fields we need to pull answers from in the HTML form. There are two types here: fields that return text (including `<select>`) and fields that return boolean (true/false) answers. Be sure to put the right fields in the right place here, since text and boolean fields are processed differently. 
+`expectedFormFields` is meant to be a list of all the fields we need to pull answers from in the HTML form. There are two types here: fields that return text and fields that return boolean (true/false) answers. Be sure to put the right fields in the right place here, since text and boolean fields are processed differently. 
 
 The words used here to describe the fields are the values from the fields' `name` attributes in the HTML. For example:
 

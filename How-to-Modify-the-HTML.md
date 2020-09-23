@@ -42,11 +42,10 @@ Each of the sections of the form ("Basics," "For Scientists," and "Requested Cha
 ```html
 <input id="vogsphere__character-name" name="characterName" type="text" required>
 <input id="vogsphere__is-requested" type="radio" name="isRequested" value="true" checked>
-<select id="vogsphere__member-group" name="memberGroup" required>
 <textarea id="vogsphere__lab-desc" name="labDescription" class="--full" rows="5" aria-describedby="vogsphere__lab-desc-help"></textarea>
 ```
 
-The form provided makes uses of two different types of [`<input>` elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input), [`type="text"`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/text) and [`type="radio"`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio), as well as the [`<select>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select) and [`<textarea>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea) elements. There are lots of other types available if you need them.
+The form provided makes uses of two different types of [`<input>` elements](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input), [`type="text"`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/text) and [`type="radio"`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/radio), as well as [`<textarea>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/textarea) elements. There are lots of other types available if you need them.
 
 You'll also notice that some of the form fields include the `required` attribute. Any field in the form that must always be filled out should have this attribute because this is both the [standard way to mark form fields as required](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/required) and is used by the Vogsphere JavaScript to enforce that requirement.
 
